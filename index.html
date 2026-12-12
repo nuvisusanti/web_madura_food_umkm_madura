@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MADURA FOOD MARKET — Marketplace kuliner autentik Madura dari pelaku UMKM lokal Bangkalan, Sampang, Pamekasan, dan Sumenep.">
+  <title>MADURA FOOD MARKET — Cita Rasa Asli Madura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" onclick="showHome();return false;">
+      <span class="brand-mark">MF</span>
+      <span class="brand-text">
+        <span>MADURA <b>FOOD MARKET</b></span>
+        <small>Cita Rasa Asli Madura</small>
+      </span>
+    </a>
+
+    <nav id="mainNav" class="main-nav" aria-label="Navigasi Utama">
+      <a href="#top" data-nav="home" class="is-active" onclick="showHome();return false;">Beranda</a>
+      <a href="#categories" data-nav="categories" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'});closeMobileMenu();return false;">Kategori</a>
+      <a href="#products" data-nav="products" onclick="scrollProducts();return false;">Produk</a>
+      <a href="#stores" data-nav="stores" onclick="showStores();return false;">UMKM</a>
+      <a href="#about" data-nav="about" onclick="showAbout();return false;">Tentang</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="btn btn-light" onclick="openOrders()" aria-label="Riwayat Pesanan">
+        <span>🧾</span><span class="btn-orders-label">Pesanan</span>
+      </button>
+      <button type="button" class="btn btn-light" onclick="openCart()" aria-label="Buka Keranjang Belanja">
+        <span>Keranjang</span>
+        <span id="cartCount" class="count">0</span>
+      </button>
+      <button id="authBtn" type="button" class="btn btn-gold" onclick="openLogin()">Masuk</button>
+      <button type="button" class="menu-toggle" aria-label="Buka Menu" aria-expanded="false" aria-controls="mainNav" onclick="toggleMenu()">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">WARISAN RASA • KELEZATAN NUSANTARA</span>
+        <h1>Jelajahi Kelezatan <em>Kuliner Khas Madura</em></h1>
+        <p>Temukan cita rasa autentik dari para pelaku UMKM lokal Bangkalan, Sampang, Pamekasan, hingga Sumenep. Satu tempat untuk menikmati kekayaan rasa Pulau Garam.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-gold btn-lg" onclick="scrollProducts()">Jelajahi Produk <span>→</span></button>
+          <button type="button" class="btn btn-outline btn-lg" onclick="showStores()">Temukan UMKM</button>
+        </div>
+        <div class="hero-proof">
+          <span>✦ Produk pilihan UMKM terverifikasi</span>
+          <span>✦ Pemesanan cepat &amp; COD</span>
+          <span>✦ Gratis ongkir min. Rp 100rb</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image">
+          <div class="hero-top-meta">
+            <span class="eyebrow light">MENU PILIHAN MINGGU INI</span>
+            <span style="font-size:12px;font-weight:700;color:#fde68a;">★ 4.9 / 5.0</span>
+          </div>
+          <div class="hero-photo-grid">
+            <div class="hero-photo-card">
+              <img src="images/bebek-bakar.jpg" alt="Bebek Khas Madura">
+              <span>🍗 Bebek Madura</span>
+            </div>
+            <div class="hero-photo-card">
+              <img src="images/sate-ayam.jpg" alt="Sate Ayam Madura">
+              <span>🍢 Sate Madura</span>
+            </div>
+          </div>
+          <div class="hero-dish-bar">
+            <div>
+              <strong>Bebek Bumbu Hitam &amp; Sate Madura</strong>
+              <span>Langsung dari dapur UMKM asli Pulau Garam</span>
+            </div>
+            <div class="hero-dish-price tabular">Mulai Rp 12rb</div>
+          </div>
+        </div>
+        <div class="hero-stamp">RASA<br><b>MADURA</b><br>ASLI</div>
+        <div class="hero-note">Dibuat dengan tradisi,<br>disajikan dengan hati.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Keunggulan Layanan">
+      <div class="trust-strip-inner">
+        <div class="trust-item"><b>100% Lokal</b><span>Semangat produk asli Madura</span></div>
+        <div class="trust-item"><b>4 Kabupaten</b><span>Bangkalan · Sampang · Pamekasan · Sumenep</span></div>
+        <div class="trust-item"><b>UMKM Kurasi</b><span>Resep tradisional higienis &amp; segar</span></div>
+        <div class="trust-item"><b>Bayar Fleksibel</b><span>QRIS, Transfer Bank &amp; COD</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">JELAJAHI RASA</span>
+          <h2>Kategori <em>Favorit</em></h2>
+        </div>
+        <p>Pilih kategori dan temukan hidangan khas yang menggugah selera.</p>
+      </div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PILIHAN TERBAIK</span>
+          <h2>Produk <em>Unggulan</em></h2>
+        </div>
+        <p>Ragam sajian pilihan dari toko-toko UMKM Madura.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchBox" type="search" placeholder="Cari sate, bebek, camilan, atau nama toko..." oninput="renderProducts()">
+        </div>
+        <select id="categoryFilter" aria-label="Filter Kategori" onchange="renderProducts()">
+          <option value="">Semua kategori</option>
+          <option>Sate Madura</option>
+          <option>Bebek Madura</option>
+          <option>Nasi Jagung</option>
+          <option>Soto Madura</option>
+          <option>Camilan</option>
+          <option>Minuman</option>
+          <option>Lainnya</option>
+        </select>
+        <select id="regionFilter" aria-label="Filter Wilayah" onchange="renderProducts()">
+          <option value="">Semua wilayah</option>
+          <option>Bangkalan</option>
+          <option>Sampang</option>
+          <option>Pamekasan</option>
+          <option>Sumenep</option>
+        </select>
+        <select id="sortSelect" aria-label="Urutkan Produk" onchange="renderProducts()">
+          <option value="featured">Urutkan: Rekomendasi</option>
+          <option value="bestseller">Paling Laris</option>
+          <option value="rating">Rating Tertinggi</option>
+          <option value="price-asc">Harga Terendah</option>
+          <option value="price-desc">Harga Tertinggi</option>
+        </select>
+      </div>
+
+      <div id="filterMeta" class="filter-meta"></div>
+      <div id="productGrid" class="product-grid">
+        <div class="loading">Memuat produk...</div>
+      </div>
+    </section>
+
+    <section class="section" id="stores">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MITRA KULINER TERPILIH</span>
+          <h2>Direktori <em>UMKM Madura</em></h2>
+        </div>
+        <p>Kenali langsung pelaku usaha kuliner lokal di balik setiap hidangan autentik.</p>
+      </div>
+      <div id="storeGrid" class="store-grid"></div>
+    </section>
+
+    <div class="store-band-wrap">
+      <section class="store-band">
+        <div>
+          <span class="eyebrow light">BERSAMA UMKM LOKAL</span>
+          <h2>Rasa Lokal, Dampak <em>Nasional.</em></h2>
+          <p>Dukung pengusaha kuliner Madura untuk tumbuh, berjualan online lebih rapi, dan dikenal lebih luas.</p>
+          <button type="button" class="btn btn-gold btn-lg" onclick="openRegister()">Daftarkan UMKM Anda →</button>
+        </div>
+        <div class="store-decoration">MADURA<br><b>FOOD</b><br>MARKET</div>
+      </section>
+    </div>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CERITA KAMI</span>
+          <h2>Mengangkat Rasa, <em>Menguatkan UMKM</em></h2>
+        </div>
+        <p>Pesan hidangan favorit Anda hanya dalam tiga langkah praktis.</p>
+      </div>
+      <div class="about-grid">
+        <p class="about-text">
+          <strong>MADURA FOOD MARKET</strong> hadir sebagai ruang digital untuk memperkenalkan kekayaan kuliner Madura dan mempertemukan pelanggan dengan pelaku UMKM lokal. Kami percaya setiap hidangan—dari bakaran arang sate hingga racikan bumbu hitam legendaris—memiliki cerita, tradisi, dan cita rasa yang layak dikenal lebih luas.
+        </p>
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Pilih Menu &amp; Varian</h3>
+              <p>Cari berdasarkan kategori atau wilayah Madura, lalu atur level pedas dan porsi.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Checkout &amp; Pilih Pembayaran</h3>
+              <p>Pilih antar kurir lokal atau ambil di kedai dengan QRIS, Transfer Bank, atau COD.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Konfirmasi Langsung ke Mitra</h3>
+              <p>Pesanan tercatat rapi dan terhubung langsung ke WhatsApp untuk proses cepat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        MADURA <b>FOOD MARKET</b>
+        <p>Cita Rasa Asli Madura, Nikmatnya Mendunia. Platform digital pendukung UMKM kuliner Pulau Garam.</p>
+      </div>
+      <div class="footer-col">
+        <b>Jelajahi</b>
+        <a href="#top" onclick="showHome();return false;">Beranda</a>
+        <a href="#products" onclick="scrollProducts();return false;">Produk Unggulan</a>
+        <a href="#stores" onclick="showStores();return false;">Direktori UMKM</a>
+        <a href="#about" onclick="showAbout();return false;">Tentang Kami</a>
+      </div>
+      <div class="footer-col">
+        <b>Layanan</b>
+        <span>Pemesanan online 07:00 – 21:30 WIB</span>
+        <span>QRIS, Transfer Bank &amp; COD</span>
+        <span>Gratis ongkir min. Rp 100.000</span>
+      </div>
+      <div class="footer-col">
+        <b>Kemitraan &amp; Bantuan</b>
+        <a href="#stores" onclick="openRegister();return false;">Daftarkan UMKM Anda</a>
+        <a href="#top" onclick="openOrders();return false;">Lacak Riwayat Pesanan</a>
+        <span>Hubungi toko melalui detail pesanan</span>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span id="year"></span> MADURA FOOD MARKET. Mendukung UMKM Madura.</span>
+      <span>Bangkalan • Sampang • Pamekasan • Sumenep</span>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Dialog Interaktif">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Tutup dialog" onclick="closeModal()">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
